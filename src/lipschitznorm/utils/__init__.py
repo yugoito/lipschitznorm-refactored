@@ -3,6 +3,7 @@
 import torch
 
 from lipschitznorm.utils.plotting import plot_grad_flow
+from lipschitznorm.utils.seed import set_seed
 
 
 def get_device(device_id: int) -> torch.device:
@@ -17,4 +18,4 @@ def count_parameters(model: torch.nn.Module) -> int:
     return sum(p.numel() for p in model.parameters() if p.requires_grad)
 
 
-__all__ = ["count_parameters", "get_device", "plot_grad_flow"]
+__all__ = ["count_parameters", "get_device", "plot_grad_flow", "set_seed"]
