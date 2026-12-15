@@ -1,5 +1,5 @@
 import torch, torch.nn as nn
-from torch_scatter import scatter
+from torch_geometric.utils import scatter
 
 class LipschitzNorm(nn.Module):
     def __init__(self, att_norm = 4, recenter = False, scale_individually = True, eps = 1e-12):

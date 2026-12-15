@@ -1,4 +1,6 @@
-from torch_scatter import scatter_add, scatter_mean
+from functools import partial
+from torch_geometric.utils import scatter
+scatter_mean = partial(scatter, reduce="mean")
 import numpy as np, torch.nn as nn, torch
 
 

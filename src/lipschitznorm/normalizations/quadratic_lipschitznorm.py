@@ -1,5 +1,5 @@
 import torch, torch.nn as nn
-from torch_scatter import scatter
+from torch_geometric.utils import scatter
 
 
 class Quadratic_LipschitzNorm(nn.Module):

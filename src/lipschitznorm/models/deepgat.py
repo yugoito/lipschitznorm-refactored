@@ -4,19 +4,19 @@
 
 
 # import libraries 
-from normalizations.lipschitznorm import LipschitzNorm
-from normalizations.neighbornorm import NeighborNorm
+from lipschitznorm.normalizations.lipschitznorm import LipschitzNorm
+from lipschitznorm.normalizations.neighbornorm import NeighborNorm
 from typing import Union, Tuple, Optional
 from torch_geometric.typing import (OptPairTensor, Adj, Size, NoneType, OptTensor)
 from torch import Tensor
 import torch, torch.nn as nn, torch.nn.functional as F
 from torch.nn import Parameter, Linear
-from torch_sparse import SparseTensor, set_diag
+from torch_geometric.typing import SparseTensor
 from torch_geometric.nn.conv import MessagePassing,GATConv
 from torch_geometric.utils import remove_self_loops, add_self_loops, softmax, degree
 from torch_geometric.nn.inits import glorot, zeros
 from torch_geometric.nn.norm import PairNorm
-from torch_scatter import scatter
+from torch_geometric.utils import scatter
 
 
 
@@ -118,7 +118,7 @@ class DeepGATConv(MessagePassing):
                 edge_index, _ = remove_self_loops(edge_index)
                 edge_index, _ = add_self_loops(edge_index, num_nodes=num_nodes)
             elif isinstance(edge_index, SparseTensor):
-                edge_index = set_diag(edge_index)
+                edge_index = edge_index.set_diag()
 
         # propagate_type: (x: OptPairTensor, alpha: OptPairTensor)
 

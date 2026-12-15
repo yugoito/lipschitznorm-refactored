@@ -1,6 +1,8 @@
+"""Command-line arguments shared by the experiment scripts."""
+
 import argparse
 
-def parser():
+def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser()
     p.add_argument('--device', type=int, default=0, help='-1: cpu; > -1: cuda device id')
     p.add_argument('--datadir', type=str, help='path to dataset', default='./data')
@@ -29,5 +31,4 @@ def parser():
     p.add_argument('--xp', type=str, help='xp name', default='single_exp')
     p.add_argument('--save',  action='store_true', default=False)
 
-    opt = p.parse_args()
-    return opt
+    return p

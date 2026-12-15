@@ -1,5 +1,5 @@
 import torch, torch.nn as nn
-from torch_scatter import scatter
+from torch_geometric.utils import scatter
 
 class NeighborNorm(nn.Module):
     def __init__(self, scale = 1, eps = 1e-12):
