@@ -4,9 +4,9 @@ from lipschitznorm.training.experiment import make_experiment_dir, run_trials
 from lipschitznorm.training.loop import (
     EpochResult,
     accuracy,
+    compute_test_accuracy,
     evaluate,
     fit,
-    test_accuracy,
     train_epoch,
 )
 
@@ -17,6 +17,6 @@ __all__ = [
     "fit",
     "make_experiment_dir",
     "run_trials",
-    "test_accuracy",
+    "compute_test_accuracy",
     "train_epoch",
 ]

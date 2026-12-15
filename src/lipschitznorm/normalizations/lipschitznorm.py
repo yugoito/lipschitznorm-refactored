@@ -46,9 +46,11 @@ class LipschitzNorm(nn.Module):
             mean = scatter(src=x, index=index, dim=0, reduce="mean")
             x = x - mean[index]
 
-        norm_x = torch.norm(x, dim=-1) ** 2
+        # Squared norms are computed as a sum of squares: ``torch.norm(x) ** 2`` and ``sqrt(0)``
+        # have NaN / infinite gradients when a row of ``x`` is exactly zero (e.g. after dropout).
+        norm_x = (x * x).sum(dim=-1)
         max_norm = scatter(src=norm_x, index=index, dim=0, reduce="max")
-        max_norm = torch.sqrt(max_norm[index] + norm_x)  # max_j ||x_j||^2 + ||x_i||^2
+        max_norm = torch.sqrt(max_norm[index] + norm_x + self.eps)  # max_j ||x_j||^2 + ||x_i||^2
 
         # scaling factor = 4 * ||a||, where a = [a_l | a_r]
         if self.scale_individually:
