@@ -3,8 +3,9 @@ import os.path as osp, os, statistics, json
 from collections import defaultdict
 from sklearn.metrics import roc_auc_score
 from matplotlib import pyplot as plt
-from torch_scatter import scatter_mean
-from torch_scatter import scatter
+from functools import partial
+from torch_geometric.utils import scatter
+scatter_mean = partial(scatter, reduce="mean")
 
 def accuracy(output, labels):
     preds = output.max(1)[1].type_as(labels)

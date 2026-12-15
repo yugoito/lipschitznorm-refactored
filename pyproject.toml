@@ -1,0 +1,20 @@
+[project]
+name = "lipschitznorm"
+version = "0.1.0"
+description = "Refactored version of gdasoulas/LipschitzNorm (ICML 2021) with uv, type hints, and pytest"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "torch>=2.2",
+    "torch-geometric>=2.5",
+    "numpy",
+    "scikit-learn",
+    "matplotlib",
+    "tqdm",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff",
+]
