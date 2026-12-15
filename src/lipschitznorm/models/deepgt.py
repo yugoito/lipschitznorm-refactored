@@ -4,7 +4,7 @@
 
 
 # import libraries 
-from normalizations.quadratic_lipschitznorm import Quadratic_LipschitzNorm
+from lipschitznorm.normalizations.quadratic_lipschitznorm import Quadratic_LipschitzNorm
 from typing import Union, Tuple, Optional
 # from torch_geometric.typing import (OptPairTensor, Adj, Size, NoneType, OptTensor)
 from torch_geometric.typing import PairTensor, Adj, OptTensor

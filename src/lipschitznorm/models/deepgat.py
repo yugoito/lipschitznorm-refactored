@@ -4,8 +4,8 @@
 
 
 # import libraries 
-from normalizations.lipschitznorm import LipschitzNorm
-from normalizations.neighbornorm import NeighborNorm
+from lipschitznorm.normalizations.lipschitznorm import LipschitzNorm
+from lipschitznorm.normalizations.neighbornorm import NeighborNorm
 from typing import Union, Tuple, Optional
 from torch_geometric.typing import (OptPairTensor, Adj, Size, NoneType, OptTensor)
 from torch import Tensor
