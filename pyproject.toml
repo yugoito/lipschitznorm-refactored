@@ -21,3 +21,34 @@ dev = [
 [build-system]
 requires = ["uv_build>=0.9.16,<0.10.0"]
 build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+]
+ignore = [
+    "N812", # `import torch.nn.functional as F` is the PyTorch convention
+]
+unfixable = [
+    "F401", # unused import
+    "F841", # unused variable
+]
+
+[tool.ruff.lint.pep8-naming]
+# Tensor names follow the paper's notation (Q, K, V, H, C).
+ignore-names = ["Q", "K", "V", "H", "C", "Q_F", "K_2", "V_2", "K_inf_2", "V_inf_2"]
+
+[tool.ruff.format]
+quote-style = "double"
+docstring-code-format = true
