@@ -61,7 +61,7 @@ def evaluate(model: nn.Module, data: Data, criterion: nn.Module) -> dict[str, fl
 
 
 @torch.no_grad()
-def test_accuracy(model: nn.Module, data: Data) -> float:
+def compute_test_accuracy(model: nn.Module, data: Data) -> float:
     """Accuracy on the test nodes."""
     model.eval()
     output = model(data)
@@ -118,7 +118,7 @@ def fit(
                 min_val_loss = result.loss_val
             else:
                 epochs_no_improve += 1
-            if epoch > 5 and epochs_no_improve == es_patience:
+            if epoch > 5 and epochs_no_improve >= es_patience:
                 print("Early Stopping !")
                 break
 

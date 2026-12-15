@@ -52,3 +52,10 @@ ignore-names = ["Q", "K", "V", "H", "C", "Q_F", "K_2", "V_2", "K_inf_2", "V_inf_
 [tool.ruff.format]
 quote-style = "double"
 docstring-code-format = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "ignore:`torch.jit.script` is deprecated:FutureWarning",
+]

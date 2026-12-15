@@ -11,7 +11,7 @@ import torch
 from torch import nn
 from torch_geometric.data import Data
 
-from lipschitznorm.training.loop import fit, test_accuracy
+from lipschitznorm.training.loop import compute_test_accuracy, fit
 from lipschitznorm.utils import count_parameters
 
 
@@ -62,7 +62,7 @@ def run_trials(
             )
             torch.save([r.to_dict() for r in history], expfolder / filename)
 
-        acc = test_accuracy(model, data)
+        acc = compute_test_accuracy(model, data)
         print(f"Test accuracy= {acc}")
         accs.append(acc)
     print(f"Mean test accuracy: {np.mean(accs)}")
